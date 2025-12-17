@@ -1,0 +1,63 @@
+﻿@model IEnumerable<TP2.Models.Genre>
+
+<div class="py-5">
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">🏷️ Liste des Genres</h1>
+                <p class="text-muted">Gérez vos catégories de films</p>
+            </div>
+            <a href="@Url.Action("Create", "Genre")" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> Ajouter un Genre
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Tous les genres</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">ID</th>
+                        <th style="width: 60%;">Nom du Genre</th>
+                        <th style="width: 25%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var genre in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge badge-primary">@genre.Id</span>
+                                </td>
+                                <td>
+                                    <strong>@genre.GenreName</strong>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@genre.Id" class="btn btn-sm btn-warning" title="Éditer">
+                                            ✏️ Éditer
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                Aucun genre disponible. <a href="@Url.Action("Create", "Genre")">Créer le premier</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

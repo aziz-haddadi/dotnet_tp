@@ -1,0 +1,36 @@
+﻿@model TP2.Models.MovieVM
+
+<h2>Create Movie</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="movie.Name" class="form-control" />
+        <span asp-validation-for="movie.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label>Movie Added :</label>
+        <input asp-for="movie.DateAjoutMovie" class="form-control" type="datetime-local" />
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="movie.GenreId">Genre</label>
+        <select asp-for="movie.GenreId"
+                asp-items="ViewBag.Genres"
+                class="form-control">
+            <option value="">-- Select Genre --</option>
+        </select>
+    </div>
+
+
+    <div class="form-group mt-3">
+        <label>Photo</label>
+        <input asp-for="photo" type="file" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save Info</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back To List</a>
+
+</form>

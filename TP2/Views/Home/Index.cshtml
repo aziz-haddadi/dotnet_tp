@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">🎬 Bienvenue dans CinemaHub</h1>
+        <p class="lead text-muted">Votre plateforme de gestion de films et de clients</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body py-4">
+                    <div class="mb-3" style="font-size: 3rem;">🎥</div>
+                    <h5 class="card-title">Gérer les Films</h5>
+                    <p class="card-text text-muted">Ajoutez, modifiez et supprimez vos films facilement</p>
+                    <a href="@Url.Action("Index", "Movie")" class="btn btn-primary">Voir les films</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body py-4">
+                    <div class="mb-3" style="font-size: 3rem;">👥</div>
+                    <h5 class="card-title">Gérer les Clients</h5>
+                    <p class="card-text text-muted">Administrez vos clients et leurs abonnements</p>
+                    <a href="@Url.Action("Index", "Customer")" class="btn btn-primary">Voir les clients</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body py-4">
+                    <div class="mb-3" style="font-size: 3rem;">🏷️</div>
+                    <h5 class="card-title">Gérer les Genres</h5>
+                    <p class="card-text text-muted">Organisez vos films par catégories</p>
+                    <a href="@Url.Action("Index", "Genre")" class="btn btn-primary">Voir les genres</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">À propos de CinemaHub</h5>
+        </div>
+        <div class="card-body">
+            <p>CinemaHub est une plateforme moderne de gestion de films et de clients, conçue pour faciliter la gestion de votre collection de films et de vos abonnements clients.</p>
+            <p class="mb-0">
+                <a href="@Url.Action("Privacy", "Home")" class="link-primary">Politique de confidentialité</a>
+            </p>
+        </div>
+    </div>
+</div>

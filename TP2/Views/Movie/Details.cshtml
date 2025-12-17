@@ -1,0 +1,38 @@
+﻿@model TP2.Models.Movie
+@{
+    ViewBag.Title = "Détails du film";
+}
+
+<h2>@Model.Name</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        @if (!string.IsNullOrEmpty(Model.ImageFile))
+        {
+            <img src="~/images/@Model.ImageFile" class="img-thumbnail" />
+        }
+        else
+        {
+            <span class="text-muted">Pas d'image</span>
+        }
+    </div>
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-4">ID</dt>
+            <dd class="col-sm-8">@Model.Id</dd>
+
+            <dt class="col-sm-4">Genre</dt>
+            <dd class="col-sm-8">@(Model.Genre?.GenreName ?? "-")</dd>
+            
+
+            <dt class="col-sm-4">Stock</dt>
+            <dd class="col-sm-8">@Model.Stock</dd>
+
+            <dt class="col-sm-4">Date d'ajout</dt>
+            <dd class="col-sm-8">@Model.DateAjoutMovie?.ToShortDateString()</dd>
+        </dl>
+    </div>
+</div>
+
+<hr />
+<a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>

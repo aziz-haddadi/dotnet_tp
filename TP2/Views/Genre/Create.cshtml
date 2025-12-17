@@ -1,0 +1,17 @@
+﻿@model TP2.Models.Genre
+
+<h2>Créer un nouveau Genre</h2>
+
+<form asp-action="Create" method="post" style="margin: 20px;">
+    <div class="form-group">
+        <label asp-for="GenreName"></label>
+        <input asp-for="GenreName" class="form-control" />
+        <span asp-validation-for="GenreName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="margin-top:10px;">Créer</button>
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

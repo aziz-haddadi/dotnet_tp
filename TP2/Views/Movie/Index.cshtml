@@ -1,0 +1,237 @@
+@{
+    ViewBag.Title = "Index";
+}
+
+@model IEnumerable<TP2.Models.Movie>
+
+<div class="py-5">
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">🎬 Liste des Films</h1>
+                <p class="text-muted">Gérez votre collection de films</p>
+            </div>
+            <a asp-controller="Movie" asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> Ajouter un film
+            </a>
+        </div>
+    </div>
+
+    <!-- Movies Table Section -->
+    <div class="card mb-5">
+        <div class="card-header">
+            <h5 class="mb-0">Tous les films</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">ID</th>
+                        <th style="width: 40%;">Nom du Film</th>
+                        <th style="width: 20%;">Genre</th>
+                        <th style="width: 15%;">Stock</th>
+                        <th style="width: 15%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movie in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge badge-primary">@movie.Id</span>
+                            </td>
+                            <td>
+                                <strong>@movie.Name</strong>
+                                @if (movie.DateAjoutMovie.HasValue)
+                                {
+                                    <br />
+                                    <small class="text-muted">Ajouté: @movie.DateAjoutMovie.Value.ToShortDateString()</small>
+                                }
+                            </td>
+                            <td>
+                                @if (movie.Genre != null)
+                                {
+                                    <span class="badge" style="background-color: var(--primary-light); color: white;">@movie.Genre.GenreName</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge @(movie.Stock > 0 ? "badge-success" : "badge-danger")">
+                                    @movie.Stock @(movie.Stock == 1 ? "copie" : "copies")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-info" title="Voir les détails">
+                                        👁️ Détails
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-sm btn-danger" title="Supprimer">
+                                        🗑️ Supprimer
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Analytics Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body py-4">
+                    <h3 class="text-primary mb-2">@ViewBag.TotalMoviesCount</h3>
+                    <p class="text-muted mb-0">Films au total</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LINQ Results Sections -->
+    <div class="row g-4">
+        <!-- Action Movies with Stock -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">🎬 Films Action avec stock</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.ActionMovies != null && ViewBag.ActionMovies.Count > 0)
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var m in ViewBag.ActionMovies)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>@m.Name</span>
+                                    <span class="badge badge-success">@m.Stock</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Aucun film action disponible</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Sorted Movies -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">📅 Films triés par date</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.SortedMovies != null && ViewBag.SortedMovies.Count > 0)
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var m in ViewBag.SortedMovies)
+                            {
+                                <li class="list-group-item">
+                                    <span class="badge badge-primary me-2">@m.DateAjoutMovie.ToShortDateString()</span>
+                                    @m.Name
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Aucun film disponible</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscribed Customers Section -->
+    <div class="row g-4 mt-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">👥 Clients abonnés (remise > 10%)</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.SubscribedCustomers != null && ViewBag.SubscribedCustomers.Count > 0)
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var c in ViewBag.SubscribedCustomers)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>@c.Name</span>
+                                    <span class="badge badge-warning">@c.MembershipType.DiscountRate%</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Aucun client abonné</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Genres -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">🏆 Top 3 genres populaires</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.TopGenres != null && ViewBag.TopGenres.Count > 0)
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var g in ViewBag.TopGenres)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>@g.GenreName</span>
+                                    <span class="badge badge-primary">@g.Movies.Count</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Aucun genre disponible</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movies by Genre -->
+    @if (ViewBag.MovieWithGenres != null && ViewBag.MovieWithGenres.Count > 0)
+    {
+        <div class="row g-4 mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">📚 Films groupés par genre</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            @foreach (var genre in ViewBag.MovieWithGenres)
+                            {
+                                <div class="col-lg-4">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title">@genre.GenreName</h6>
+                                            <ul class="list-unstyled small">
+                                                @foreach (var movie in genre.Movies)
+                                                {
+                                                    <li class="mb-2">• @movie</li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

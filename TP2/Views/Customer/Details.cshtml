@@ -1,0 +1,101 @@
+﻿@model TP2.Models.Customer
+
+<div class="py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">👁️ Détails du Client</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div class="info-section mb-4">
+                        <h5 class="text-muted text-uppercase mb-3">Informations Personnelles</h5>
+                        <div class="row mb-3">
+                            <div class="col-sm-4">
+                                <label class="form-label fw-bold text-muted">ID Client</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <p class="mb-0">
+                                    <span class="badge badge-primary">@Model.Id</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4">
+                                <label class="form-label fw-bold text-muted">📝 Nom</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <p class="mb-0 fs-5">@Model.Name</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="info-section mb-4">
+                        <h5 class="text-muted text-uppercase mb-3">Abonnement</h5>
+                        <div class="row mb-3">
+                            <div class="col-sm-4">
+                                <label class="form-label fw-bold text-muted">💳 Statut</label>
+                            </div>
+                            <div class="col-sm-8">
+                                @if (Model.IsSubscribed)
+                                {
+                                    <span class="badge badge-success" style="background-color: var(--success-color);">✓ Abonné</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-danger" style="background-color: var(--danger-color);">✗ Non abonné</span>
+                                }
+                            </div>
+                        </div>
+                        @if (Model.MembershipType != null)
+                        {
+                            <div class="row mb-3">
+                                <div class="col-sm-4">
+                                    <label class="form-label fw-bold text-muted">💰 Remise</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <p class="mb-0">
+                                        <span class="badge badge-warning" style="background-color: var(--warning-color); color: white;">@Model.MembershipType.DiscountRate%</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-sm-4">
+                                    <label class="form-label fw-bold text-muted">📅 Durée</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <p class="mb-0">@Model.MembershipType.DurationInMonth mois</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label class="form-label fw-bold text-muted">💵 Frais</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <p class="mb-0">@Model.MembershipType.SignUpFee DA</p>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">Aucun abonnement associé</p>
+                        }
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg px-5">
+                            ✏️ Éditer
+                        </a>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg px-5">
+                            ← Retour
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

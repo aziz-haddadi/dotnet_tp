@@ -1,0 +1,49 @@
+﻿@model TP2.Models.Customer
+
+<div class="py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-warning text-white">
+                    <h3 class="mb-0">✏️ Éditer un Client</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label">📝 Nom du Client</label>
+                            <input asp-for="Name" class="form-control form-control-lg" placeholder="Entrez le nom" />
+                            <span asp-validation-for="Name" class="text-danger small mt-2 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="MembershipTypeId" class="form-label">💳 Type d'Abonnement</label>
+                            <select asp-for="MembershipTypeId" asp-items="ViewBag.MembershipTypes" class="form-select form-select-lg">
+                                <option value="">-- Sélectionner un abonnement --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" asp-for="IsSubscribed" id="isSubscribed">
+                                <label class="form-check-label" for="isSubscribed">
+                                    ✓ Client abonné
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                            <button type="submit" class="btn btn-warning btn-lg px-5">
+                                💾 Enregistrer les modifications
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary btn-lg px-5">
+                                ← Retour
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

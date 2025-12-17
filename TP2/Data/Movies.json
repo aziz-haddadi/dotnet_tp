@@ -1,0 +1,30 @@
+﻿[
+  {
+    "Id": 4645,
+    "Name": "Movie 1",
+    "ImageFile": "placeholder.jpg",
+    "DateAjoutMovie": "2024-01-01T00:00:00",
+    "GenreId": 1
+  },
+  {
+    "Id": 5556,
+    "Name": "Movie 2",
+    "ImageFile": "placeholder2.jpg",
+    "DateAjoutMovie": "2024-01-01T00:00:00",
+    "GenreId": 2
+  },
+  {
+    "Id": 9999,
+    "Name": "Movie aaaa",
+    "ImageFile": "sdfsdfdsf.jpg",
+    "DateAjoutMovie": "2024-01-01T00:00:00",
+    "GenreId": 2
+  },
+  {
+    "Id": 111,
+    "Name": "Movie sdfsdf",
+    "ImageFile": "asdawwa.jpg",
+    "DateAjoutMovie": "2024-01-01T00:00:00",
+    "GenreId": 2
+  }
+]

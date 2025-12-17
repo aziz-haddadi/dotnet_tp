@@ -1,0 +1,33 @@
+@model TP2.Models.Genre
+
+<div class="py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-warning text-white">
+                    <h3 class="mb-0">✏️ Éditer un Genre</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-4">
+                            <label asp-for="GenreName" class="form-label">📝 Nom du Genre</label>
+                            <input asp-for="GenreName" class="form-control form-control-lg" placeholder="Entrez le nom du genre" />
+                            <span asp-validation-for="GenreName" class="text-danger small mt-2 d-block"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                            <button type="submit" class="btn btn-warning btn-lg px-5">
+                                💾 Enregistrer les modifications
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary btn-lg px-5">
+                                ← Retour
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
