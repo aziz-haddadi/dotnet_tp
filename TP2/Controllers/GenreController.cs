@@ -14,9 +14,18 @@ namespace TP2.Controllers
         }
 
         // GET: Genre/Index
-        public IActionResult Index()
+        public IActionResult Index(string? name)
         {
-            var genres = _db.Genres.ToList();
+            var query = _db.Genres.AsQueryable();
+
+            // Apply filter
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                query = query.Where(g => g.GenreName.Contains(name));
+            }
+
+            var genres = query.ToList();
+            ViewBag.FilterName = name;
             return View(genres);
         }
 

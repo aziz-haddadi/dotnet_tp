@@ -9,7 +9,7 @@
     <div class="col-md-4">
         @if (!string.IsNullOrEmpty(Model.ImageFile))
         {
-            <img src="~/images/@Model.ImageFile" class="img-thumbnail" />
+            <img src="~/images/@Model.ImageFile" class="img-thumbnail" alt="waywa"/>
         }
         else
         {
@@ -35,4 +35,7 @@
 </div>
 
 <hr />
-<a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+<div class="btn-group" role="group">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">✏️ Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>

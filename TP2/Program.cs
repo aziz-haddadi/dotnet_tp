@@ -1,11 +1,24 @@
 using Microsoft.EntityFrameworkCore;
 using TP2.Data;
 using TP2.Models;
+using TP2.Services;
+using TP2.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Register Generic Repository
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+// Register Specific Repositories
+builder.Services.AddScoped<IMovieRepository, MovieRepository>();
+builder.Services.AddScoped<IGenreRepository, GenreRepository>();
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+
+// Register services
+builder.Services.AddScoped<IMovieService, MovieService>();
 
 // Register interceptor (ONLY ONCE)
 builder.Services.AddSingleton<AuditInterceptor>();

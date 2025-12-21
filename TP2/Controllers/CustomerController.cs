@@ -15,12 +15,32 @@ namespace TP2.Controllers
             _db = db;
         }
 
-        //  INDEX — shows all customers + their membership discount
-        public IActionResult Index()
+        public IActionResult Index(string? name, bool? isSubscribed, int? membershipTypeId)
         {
-            var customers = _db.Customers
-                .Include(c => c.MembershipType)
-                .ToList();
+            var query = _db.Customers.Include(c => c.MembershipType).AsQueryable();
+
+            // Apply filters
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                query = query.Where(c => c.Name != null && c.Name.Contains(name));
+            }
+
+            if (isSubscribed.HasValue)
+            {
+                query = query.Where(c => c.IsSubscribed == isSubscribed.Value);
+            }
+
+            if (membershipTypeId.HasValue && membershipTypeId.Value > 0)
+            {
+                query = query.Where(c => c.MembershipTypeId == membershipTypeId.Value);
+            }
+
+            var customers = query.ToList();
+
+            // Populate filter dropdowns
+            ViewBag.MembershipTypes = new SelectList(_db.MembershipTypes, "Id", "DiscountRate", membershipTypeId);
+            ViewBag.FilterName = name;
+            ViewBag.FilterIsSubscribed = isSubscribed;
 
             return View(customers);
         }

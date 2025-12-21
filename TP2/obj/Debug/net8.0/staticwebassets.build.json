@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "gbUOsvdXiZqbg2dnwacrZOFhlIxR9Ose5lMjC+fOobQ=",
+  "Hash": "0aV3qXroJ1KXVMCKEi/uEN/hItVyCAYWTpeCPECuXyQ=",
   "Source": "TP2",
   "BasePath": "_content/TP2",
   "Mode": "Default",
@@ -300,6 +300,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\images\\tenet.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\azizh\\OneDrive\\Desktop\\studies GL3\\final project fix pleaseeeeeee\\TP2\\TP2\\wwwroot\\images\\traffic.pcap",
+      "SourceId": "TP2",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\azizh\\OneDrive\\Desktop\\studies GL3\\final project fix pleaseeeeeee\\TP2\\TP2\\wwwroot\\",
+      "BasePath": "_content/TP2",
+      "RelativePath": "images/traffic.pcap",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\traffic.pcap"
     },
     {
       "Identity": "C:\\Users\\azizh\\OneDrive\\Desktop\\studies GL3\\final project fix pleaseeeeeee\\TP2\\TP2\\wwwroot\\js\\site.js",

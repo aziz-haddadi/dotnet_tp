@@ -336,3 +336,4 @@ C:\Users\azizh\OneDrive\Desktop\studies GL3\final project fix pleaseeeeeee\TP2\T
 C:\Users\azizh\OneDrive\Desktop\studies GL3\final project fix pleaseeeeeee\TP2\TP2\obj\Debug\net8.0\TP2.pdb
 C:\Users\azizh\OneDrive\Desktop\studies GL3\final project fix pleaseeeeeee\TP2\TP2\obj\Debug\net8.0\TP2.genruntimeconfig.cache
 C:\Users\azizh\OneDrive\Desktop\studies GL3\final project fix pleaseeeeeee\TP2\TP2\obj\Debug\net8.0\ref\TP2.dll
+C:\Users\azizh\OneDrive\Desktop\studies GL3\final project fix pleaseeeeeee\TP2\TP2\obj\Debug\net8.0\TP2.sourcelink.json

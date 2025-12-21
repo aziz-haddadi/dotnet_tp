@@ -13,6 +13,57 @@
         </div>
     </div>
 
+    <!-- Filter Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">🔍 Filtrer les clients</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Index" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Nom du client</label>
+                    <input type="text" name="name" class="form-control" value="@ViewBag.FilterName" placeholder="Rechercher par nom...">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Type d'abonnement</label>
+                    <select name="membershipTypeId" class="form-control" asp-items="ViewBag.MembershipTypes">
+                        <option value="">-- Tous les types --</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Statut d'abonnement</label>
+                    <select name="isSubscribed" class="form-control">
+                        <option value="">-- Tous --</option>
+                        @if (ViewBag.FilterIsSubscribed == true)
+                        {
+                            <option value="true" selected>Abonné</option>
+                            <option value="false">Non abonné</option>
+                        }
+                        else if (ViewBag.FilterIsSubscribed == false)
+                        {
+                            <option value="true">Abonné</option>
+                            <option value="false" selected>Non abonné</option>
+                        }
+                        else
+                        {
+                            <option value="true">Abonné</option>
+                            <option value="false">Non abonné</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+                </div>
+            </form>
+            @if (!string.IsNullOrWhiteSpace(ViewBag.FilterName?.ToString()) || ViewBag.FilterIsSubscribed != null)
+            {
+                <div class="mt-2">
+                    <a asp-action="Index" class="btn btn-sm btn-secondary">Effacer les filtres</a>
+                </div>
+            }
+        </div>
+    </div>
+
     <div class="card">
         <div class="card-header">
             <h5 class="mb-0">Tous les clients</h5>

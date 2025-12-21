@@ -1,4 +1,48 @@
-﻿@{
-    // This page has been removed
-    return;
-}
+﻿@model TP2.Models.MovieVM
+
+<h2>Edit Movie</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="movie.Id" />
+
+    <div class="form-group">
+        <label asp-for="movie.Name">Name</label>
+        <input asp-for="movie.Name" class="form-control" />
+        <span asp-validation-for="movie.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="movie.DateAjoutMovie">Movie Added :</label>
+        <input asp-for="movie.DateAjoutMovie" class="form-control" type="datetime-local" />
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="movie.GenreId">Genre</label>
+        <select asp-for="movie.GenreId"
+                asp-items="ViewBag.Genres"
+                class="form-control">
+            <option value="">-- Select Genre --</option>
+        </select>
+        <span asp-validation-for="movie.GenreId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="movie.Stock">Stock</label>
+        <input asp-for="movie.Stock" class="form-control" type="number" min="0" />
+        <span asp-validation-for="movie.Stock" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="photo">Photo (leave empty to keep current photo)</label>
+        <input asp-for="photo" type="file" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.movie.ImageFile))
+        {
+            <small class="text-muted">Current: @Model.movie.ImageFile</small>
+        }
+    </div>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back To List</a>
+</form>

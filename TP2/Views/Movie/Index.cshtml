@@ -1,5 +1,6 @@
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Liste des Films";
+    ViewData["Title"] = "Liste des Films";
 }
 
 @model IEnumerable<TP2.Models.Movie>
@@ -17,6 +18,44 @@
         </div>
     </div>
 
+    <!-- Filter Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">🔍 Filtrer les films</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Index" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Nom du film</label>
+                    <input type="text" name="name" class="form-control" value="@ViewBag.FilterName" placeholder="Rechercher par nom...">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Genre</label>
+                    <select name="genreId" class="form-control" asp-items="ViewBag.Genres">
+                        <option value="">-- Tous les genres --</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Stock min</label>
+                    <input type="number" name="minStock" class="form-control" value="@ViewBag.FilterMinStock" min="0" placeholder="Min">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Stock max</label>
+                    <input type="number" name="maxStock" class="form-control" value="@ViewBag.FilterMaxStock" min="0" placeholder="Max">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+                </div>
+            </form>
+            @if (!string.IsNullOrWhiteSpace(ViewBag.FilterName?.ToString()) || ViewBag.FilterMinStock != null || ViewBag.FilterMaxStock != null)
+            {
+                <div class="mt-2">
+                    <a asp-action="Index" class="btn btn-sm btn-secondary">Effacer les filtres</a>
+                </div>
+            }
+        </div>
+    </div>
+
     <!-- Movies Table Section -->
     <div class="card mb-5">
         <div class="card-header">
@@ -26,11 +65,12 @@
             <table class="table mb-0">
                 <thead>
                     <tr>
-                        <th style="width: 10%;">ID</th>
-                        <th style="width: 40%;">Nom du Film</th>
-                        <th style="width: 20%;">Genre</th>
-                        <th style="width: 15%;">Stock</th>
-                        <th style="width: 15%;">Actions</th>
+                        <th style="width: 8%;">ID</th>
+                        <th style="width: 12%;">Image</th>
+                        <th style="width: 30%;">Nom du Film</th>
+                        <th style="width: 15%;">Genre</th>
+                        <th style="width: 10%;">Stock</th>
+                        <th style="width: 25%;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -39,6 +79,22 @@
                         <tr>
                             <td>
                                 <span class="badge badge-primary">@movie.Id</span>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(movie.ImageFile))
+                                {
+                                    <img src="~/images/@movie.ImageFile" 
+                                         alt="@movie.Name" 
+                                         class="img-thumbnail" 
+                                         style="max-width: 80px; max-height: 120px; object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <div class="bg-light d-flex align-items-center justify-content-center" 
+                                         style="width: 80px; height: 120px; border: 1px solid #ddd;">
+                                        <small class="text-muted">Pas d'image</small>
+                                    </div>
+                                }
                             </td>
                             <td>
                                 <strong>@movie.Name</strong>
@@ -55,14 +111,26 @@
                                 }
                             </td>
                             <td>
-                                <span class="badge @(movie.Stock > 0 ? "badge-success" : "badge-danger")">
-                                    @movie.Stock @(movie.Stock == 1 ? "copie" : "copies")
-                                </span>
+                                @if (movie.Stock > 0)
+                                {
+                                    <span class="badge" style="background-color:rgb(122, 112, 255); color: white; padding: 6px 12px; font-size: 14px; font-weight: bold;">
+                                        @movie.Stock @(movie.Stock == 1 ? "copie" : "copies")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge" style="background-color: #dc3545; color: white; padding: 6px 12px; font-size: 14px; font-weight: bold;">
+                                        @movie.Stock @(movie.Stock == 1 ? "copie" : "copies")
+                                    </span>
+                                }
                             </td>
                             <td>
                                 <div class="btn-group" role="group">
                                     <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-info" title="Voir les détails">
                                         👁️ Détails
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-sm btn-warning" title="Modifier">
+                                        ✏️ Modifier
                                     </a>
                                     <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-sm btn-danger" title="Supprimer">
                                         🗑️ Supprimer
@@ -187,7 +255,7 @@
                             {
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
                                     <span>@g.GenreName</span>
-                                    <span class="badge badge-primary">@g.Movies.Count</span>
+                                    <span class="badge badge-primary">@(g.Movies?.Count ?? 0)</span>
                                 </li>
                             }
                         </ul>
@@ -201,34 +269,24 @@
         </div>
     </div>
 
-    <!-- Movies by Genre -->
+    <!-- Movies with Genres (using join) -->
     @if (ViewBag.MovieWithGenres != null && ViewBag.MovieWithGenres.Count > 0)
     {
         <div class="row g-4 mt-4">
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h5 class="mb-0">📚 Films groupés par genre</h5>
+                        <h5 class="mb-0">📚 Films avec leurs genres (Join)</h5>
                     </div>
                     <div class="card-body">
-                        <div class="row g-3">
-                            @foreach (var genre in ViewBag.MovieWithGenres)
+                        <ul class="list-group list-group-flush">
+                            @foreach (dynamic item in ViewBag.MovieWithGenres)
                             {
-                                <div class="col-lg-4">
-                                    <div class="card bg-light">
-                                        <div class="card-body">
-                                            <h6 class="card-title">@genre.GenreName</h6>
-                                            <ul class="list-unstyled small">
-                                                @foreach (var movie in genre.Movies)
-                                                {
-                                                    <li class="mb-2">• @movie</li>
-                                                }
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
+                                <li class="list-group-item">
+                                    <strong>@item.MovieTitle</strong> - <span class="text-muted">@item.GenreName</span>
+                                </li>
                             }
-                        </div>
+                        </ul>
                     </div>
                 </div>
             </div>
